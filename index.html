@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Tenses Tutor - Learn & Practice</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>📚 English Tenses Tutor</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" onclick="showSection('home')">Home</a></li>
+                <li><a href="#" onclick="showSection('learn')">Learn</a></li>
+                <li><a href="#" onclick="showSection('quiz')">Quiz</a></li>
+                <li><a href="#" onclick="showSection('progress')">Progress</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <h2>Master English Tenses</h2>
+                <p>Learn all 12 English tenses with detailed explanations and interactive quizzes.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="showSection('learn')">Start Learning</button>
+                    <button class="btn btn-secondary" onclick="showSection('quiz')">Take a Quiz</button>
+                </div>
+            </div>
+
+            <div class="features">
+                <div class="feature-card">
+                    <h3>📖 Comprehensive Content</h3>
+                    <p>Learn all 12 English tenses with structure, usage, keywords, and examples.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>✅ Interactive Quizzes</h3>
+                    <p>Test your knowledge with multiple-choice questions and get instant feedback.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📊 Track Progress</h3>
+                    <p>Monitor your learning progress and identify areas for improvement.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Learn Section -->
+        <section id="learn" class="section">
+            <h2>Learn English Tenses</h2>
+            
+            <div class="learn-container">
+                <!-- Tense Selector -->
+                <div class="tense-selector">
+                    <h3>Select a Tense:</h3>
+                    <div class="tense-buttons">
+                        <button class="tense-btn active" onclick="selectTense(0)">Simple Present</button>
+                        <button class="tense-btn" onclick="selectTense(1)">Present Continuous</button>
+                        <button class="tense-btn" onclick="selectTense(2)">Present Perfect</button>
+                        <button class="tense-btn" onclick="selectTense(3)">Present Perfect Continuous</button>
+                        <button class="tense-btn" onclick="selectTense(4)">Simple Past</button>
+                        <button class="tense-btn" onclick="selectTense(5)">Past Continuous</button>
+                        <button class="tense-btn" onclick="selectTense(6)">Past Perfect</button>
+                        <button class="tense-btn" onclick="selectTense(7)">Past Perfect Continuous</button>
+                        <button class="tense-btn" onclick="selectTense(8)">Simple Future</button>
+                        <button class="tense-btn" onclick="selectTense(9)">Future Continuous</button>
+                        <button class="tense-btn" onclick="selectTense(10)">Future Perfect</button>
+                        <button class="tense-btn" onclick="selectTense(11)">Future Perfect Continuous</button>
+                    </div>
+                </div>
+
+                <!-- Tense Content Display -->
+                <div class="tense-content">
+                    <div id="tense-title" class="tense-title"></div>
+                    <div id="tense-structure" class="tense-info">
+                        <h4>Structure:</h4>
+                        <p id="structure-text"></p>
+                    </div>
+                    <div id="tense-usage" class="tense-info">
+                        <h4>Usage:</h4>
+                        <p id="usage-text"></p>
+                    </div>
+                    <div id="tense-keywords" class="tense-info">
+                        <h4>Keywords:</h4>
+                        <p id="keywords-text"></p>
+                    </div>
+                    <div id="tense-example" class="tense-info">
+                        <h4>Example:</h4>
+                        <p id="example-text"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz" class="section">
+            <h2>Practice with Quizzes</h2>
+            
+            <div id="quiz-start" class="quiz-start">
+                <p>Test your knowledge of English tenses with our interactive quiz.</p>
+                <div class="quiz-options">
+                    <label>
+                        <input type="radio" name="quiz-mode" value="all" checked>
+                        All Tenses (20 questions)
+                    </label>
+                    <label>
+                        <input type="radio" name="quiz-mode" value="random">
+                        Random 10 Questions
+                    </label>
+                </div>
+                <button class="btn btn-primary" onclick="startQuiz()">Start Quiz</button>
+            </div>
+
+            <div id="quiz-container" class="quiz-container" style="display: none;">
+                <div class="quiz-header">
+                    <div class="quiz-progress">
+                        <span id="current-question">1</span> / <span id="total-questions">20</span>
+                    </div>
+                    <div class="quiz-timer" id="quiz-timer"></div>
+                </div>
+
+                <div class="quiz-content">
+                    <div class="question-box">
+                        <p id="question-text" class="question-text"></p>
+                        <div id="options-container" class="options-container"></div>
+                    </div>
+                </div>
+
+                <div class="quiz-navigation">
+                    <button class="btn btn-secondary" onclick="previousQuestion()" id="prev-btn" disabled>Previous</button>
+                    <button class="btn btn-primary" onclick="nextQuestion()" id="next-btn">Next</button>
+                    <button class="btn btn-success" onclick="submitQuiz()" id="submit-btn" style="display: none;">Submit Quiz</button>
+                </div>
+            </div>
+
+            <div id="quiz-results" class="quiz-results" style="display: none;">
+                <h3>Quiz Results</h3>
+                <div class="results-summary">
+                    <div class="result-stat">
+                        <h4>Your Score</h4>
+                        <p id="score-percentage" class="score-large">0%</p>
+                    </div>
+                    <div class="result-stat">
+                        <h4>Correct Answers</h4>
+                        <p id="correct-count">0 / 0</p>
+                    </div>
+                    <div class="result-stat">
+                        <h4>Time Taken</h4>
+                        <p id="time-taken">0 seconds</p>
+                    </div>
+                </div>
+
+                <div id="results-details" class="results-details"></div>
+
+                <div class="results-actions">
+                    <button class="btn btn-primary" onclick="retakeQuiz()">Retake Quiz</button>
+                    <button class="btn btn-secondary" onclick="showSection('home')">Back to Home</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress Section -->
+        <section id="progress" class="section">
+            <h2>Your Progress</h2>
+            
+            <div class="progress-container">
+                <div class="progress-stats">
+                    <div class="stat-card">
+                        <h4>Total Quizzes Taken</h4>
+                        <p id="total-quizzes" class="stat-number">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Average Score</h4>
+                        <p id="average-score" class="stat-number">0%</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Best Score</h4>
+                        <p id="best-score" class="stat-number">0%</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Total Time Spent</h4>
+                        <p id="total-time" class="stat-number">0 min</p>
+                    </div>
+                </div>
+
+                <div class="progress-chart">
+                    <h3>Tense-wise Performance</h3>
+                    <div id="tense-performance" class="tense-performance"></div>
+                </div>
+
+                <button class="btn btn-secondary" onclick="resetProgress()">Reset Progress</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 English Tenses Tutor. All rights reserved. | Made with ❤️ for English Learners</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
