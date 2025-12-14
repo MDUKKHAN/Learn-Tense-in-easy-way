@@ -12,222 +12,422 @@ function showSection(sectionId) {
    TENSE DATA (ALL 12 TENSES)
 ========================================= */
 const tenses = [
-    {
-        title: "SIMPLE PRESENT TENSE (वर्तमान सामान्य काल)",
-        structure: `
-Affirmative: Subject + Verb¹ (+ s/es) + Object
-Negative: Subject + do/does + not + Verb¹ + Object
-Interrogative: Do/Does + Subject + Verb¹ + Object ?
-        `,
-        usage: `
-👉 “ता है, ती है, ते हैं”
-👉 आदत, रोज़ का काम, सामान्य सत्य
-        `,
-        keywords: "always, usually, daily, often, never",
-        example: `
-I play cricket. 👉 मैं क्रिकेट खेलता हूँ।
-She cooks food. 👉 वह खाना बनाती है।
-They go to school daily. 👉 वे रोज़ स्कूल जाते हैं।
-He reads a book. 👉 वह किताब पढ़ता है।
-We respect our teachers. 👉 हम अपने शिक्षकों का सम्मान करते हैं।
-        `
+  {
+    title: "SIMPLE PRESENT TENSE",
+    hindiTitle: "वर्तमान सामान्य काल",
+    usage: "Habitual actions, daily routine, universal truth (ता है, ती है, ते हैं)",
+    keywords: ["always", "usually", "daily", "often", "never"],
+    structure: {
+      affirmative: "Subject + Verb¹ (+ s/es) + Object",
+      negative: "Subject + do/does + not + Verb¹ + Object",
+      interrogative: "Do/Does + Subject + Verb¹ + Object ?",
+      negativeInterrogative: "Do/Does + Subject + not + Verb¹ + Object ?"
     },
-    {
-        title: "PRESENT CONTINUOUS TENSE (वर्तमान अपूर्ण काल)",
-        structure: "Subject + is/am/are + Verb¹ + ing + Object",
-        usage: `
-👉 “रहा है, रही है, रहे हैं”
-👉 कार्य इस समय चल रहा हो
-        `,
-        keywords: "now, at present, currently",
-        example: `
-I am playing cricket. 👉 मैं क्रिकेट खेल रहा हूँ।
-She is cooking food. 👉 वह खाना बना रही है।
-They are watching TV. 👉 वे टीवी देख रहे हैं।
-He is studying now. 👉 वह अभी पढ़ रहा है।
-We are learning English. 👉 हम अंग्रेज़ी सीख रहे हैं।
-        `
-    },
-    {
-        title: "PRESENT PERFECT TENSE (वर्तमान पूर्ण काल)",
-        structure: "Subject + has/have + Verb³ + Object",
-        usage: `
-👉 “चुका है, चुकी है, चुके हैं”
-👉 कार्य अभी-अभी पूरा हुआ हो
-        `,
-        keywords: "already, just, yet, ever, never",
-        example: `
-I have finished my work. 👉 मैं अपना काम कर चुका हूँ।
-She has cooked food. 👉 वह खाना बना चुकी है।
-They have reached home. 👉 वे घर पहुँच चुके हैं।
-He has learned Java. 👉 उसने जावा सीख लिया है।
-We have completed the project. 👉 हमने परियोजना पूरी कर ली है।
-        `
-    },
-    {
-        title: "PRESENT PERFECT CONTINUOUS TENSE (वर्तमान पूर्ण अपूर्ण काल)",
-        structure: "Subject + has/have + been + Verb¹ + ing + Object",
-        usage: `
-👉 भूतकाल में शुरू होकर अब तक चल रहा हो
-👉 समय बताया गया हो (since / for)
-        `,
-        keywords: "since, for, how long",
-        example: `
-I have been studying for two hours. 👉 मैं दो घंटे से पढ़ रहा हूँ।
-She has been working since morning. 👉 वह सुबह से काम कर रही है।
-They have been waiting for you. 👉 वे तुम्हारा इंतज़ार कर रहे हैं।
-He has been playing cricket. 👉 वह क्रिकेट खेल रहा है।
-We have been learning English for months. 👉 हम महीनों से अंग्रेज़ी सीख रहे हैं।
-        `
-    },
-    {
-        title: "SIMPLE PAST TENSE (भूतकाल सामान्य काल)",
-        structure: `
-Affirmative: Subject + Verb² + Object
-Negative: Subject + did not + Verb¹ + Object
-Interrogative: Did + Subject + Verb¹ + Object ?
-        `,
-        usage: `
-👉 “था, थी, थे”
-👉 कार्य भूतकाल में पूरा हो चुका हो
-        `,
-        keywords: "yesterday, last day, ago",
-        example: `
-I played cricket. 👉 मैंने क्रिकेट खेला।
-She cooked food. 👉 उसने खाना बनाया।
-They went to school. 👉 वे स्कूल गए।
-He read a book. 👉 उसने किताब पढ़ी।
-We respected our teachers. 👉 हमने अपने शिक्षकों का सम्मान किया।
-        `
-    },
-    {
-        title: "PAST CONTINUOUS TENSE (भूतकाल अपूर्ण काल)",
-        structure: "Subject + was/were + Verb¹ + ing + Object",
-        usage: `
-👉 “रहा था, रही थी, रहे थे”
-👉 भूतकाल में कार्य चल रहा था
-        `,
-        keywords: "while, when",
-        example: `
-I was playing cricket. 👉 मैं क्रिकेट खेल रहा था।
-She was cooking food. 👉 वह खाना बना रही थी।
-They were watching TV. 👉 वे टीवी देख रहे थे।
-He was studying. 👉 वह पढ़ रहा था।
-We were learning English. 👉 हम अंग्रेज़ी सीख रहे थे।
-        `
-    },
-    {
-        title: "PAST PERFECT TENSE (भूतकाल पूर्ण काल)",
-        structure: "Subject + had + Verb³ + Object",
-        usage: `
-👉 एक कार्य दूसरे से पहले पूरा हुआ
-👉 “चुका था, चुकी थी”
-        `,
-        keywords: "before, after",
-        example: `
-I had finished my work. 👉 मैं अपना काम कर चुका था।
-She had cooked food. 👉 वह खाना बना चुकी थी।
-They had reached home. 👉 वे घर पहुँच चुके थे।
-He had learned Java. 👉 उसने जावा सीख लिया था।
-We had completed the project. 👉 हमने परियोजना पूरी कर ली थी।
-        `
-    },
-    {
-        title: "PAST PERFECT CONTINUOUS TENSE (भूतकाल पूर्ण अपूर्ण काल)",
-        structure: "Subject + had + been + Verb¹ + ing + Object",
-        usage: `
-👉 भूतकाल में लंबे समय तक चल रहा कार्य
-👉 समय बताया गया हो
-        `,
-        keywords: "since, for",
-        example: `
-I had been studying for two hours. 👉 मैं दो घंटे से पढ़ रहा था।
-She had been working since morning. 👉 वह सुबह से काम कर रही थी।
-They had been waiting for you. 👉 वे तुम्हारा इंतज़ार कर रहे थे।
-He had been playing cricket. 👉 वह क्रिकेट खेल रहा था।
-We had been learning English. 👉 हम अंग्रेज़ी सीख रहे थे।
-        `
-    },
-    {
-        title: "SIMPLE FUTURE TENSE (भविष्य सामान्य काल)",
-        structure: "Subject + will + Verb¹ + Object",
-        usage: `
-👉 भविष्य में होने वाला कार्य
-👉 “गा, गी, गे”
-        `,
-        keywords: "tomorrow, next day",
-        example: `
-I will play cricket. 👉 मैं क्रिकेट खेलूँगा।
-She will cook food. 👉 वह खाना बनाएगी।
-They will go to school. 👉 वे स्कूल जाएँगे।
-He will read a book. 👉 वह किताब पढ़ेगा।
-We will learn English. 👉 हम अंग्रेज़ी सीखेंगे।
-        `
-    },
-    {
-        title: "FUTURE CONTINUOUS TENSE (भविष्य अपूर्ण काल)",
-        structure: "Subject + will be + Verb¹ + ing + Object",
-        usage: `
-👉 भविष्य में कार्य चल रहा होगा
-        `,
-        keywords: "at this time tomorrow",
-        example: `
-I will be playing cricket. 👉 मैं क्रिकेट खेल रहा होऊँगा।
-She will be cooking food. 👉 वह खाना बना रही होगी।
-They will be watching TV. 👉 वे टीवी देख रहे होंगे।
-He will be studying. 👉 वह पढ़ रहा होगा।
-We will be learning English. 👉 हम अंग्रेज़ी सीख रहे होंगे।
-        `
-    },
-    {
-        title: "FUTURE PERFECT TENSE (भविष्य पूर्ण काल)",
-        structure: "Subject + will have + Verb³ + Object",
-        usage: `
-👉 भविष्य में कार्य पूरा हो चुका होगा
-        `,
-        keywords: "by, before",
-        example: `
-I will have finished my work. 👉 मैं अपना काम पूरा कर चुका होऊँगा।
-She will have cooked food. 👉 वह खाना बना चुकी होगी।
-They will have reached home. 👉 वे घर पहुँच चुके होंगे।
-He will have learned Java. 👉 उसने जावा सीख लिया होगा।
-We will have completed the project. 👉 हमने परियोजना पूरी कर ली होगी।
-        `
-    },
-    {
-        title: "FUTURE PERFECT CONTINUOUS TENSE (भविष्य पूर्ण अपूर्ण काल)",
-        structure: "Subject + will have been + Verb¹ + ing + Object",
-        usage: `
-👉 भविष्य में किसी समय तक कार्य चलता रहेगा
-        `,
-        keywords: "since, for",
-        example: `
-I will have been studying for two hours. 👉 मैं दो घंटे से पढ़ रहा होऊँगा।
-She will have been working since morning. 👉 वह सुबह से काम कर रही होगी।
-They will have been waiting for you. 👉 वे तुम्हारा इंतज़ार कर रहे होंगे।
-He will have been playing cricket. 👉 वह क्रिकेट खेल रहा होगा।
-We will have been learning English. 👉 हम अंग्रेज़ी सीख रहे होंगे।
-        `
+    examples: {
+      affirmative: {
+        en: "I play cricket.",
+        hi: "मैं क्रिकेट खेलता हूँ।"
+      },
+      negative: {
+        en: "I do not play cricket.",
+        hi: "मैं क्रिकेट नहीं खेलता हूँ।"
+      },
+      interrogative: {
+        en: "Do I play cricket?",
+        hi: "क्या मैं क्रिकेट खेलता हूँ?"
+      },
+      negativeInterrogative: {
+        en: "Do I not play cricket?",
+        hi: "क्या मैं क्रिकेट नहीं खेलता हूँ?"
+      }
     }
+  },
+
+  {
+    title: "PRESENT CONTINUOUS TENSE",
+    hindiTitle: "वर्तमान अपूर्ण काल",
+    usage: "Action happening at present time (रहा है, रही है, रहे हैं)",
+    keywords: ["now", "at present", "currently"],
+    structure: {
+      affirmative: "Subject + is/am/are + Verb¹ + ing",
+      negative: "Subject + is/am/are + not + Verb¹ + ing",
+      interrogative: "Is/Am/Are + Subject + Verb¹ + ing ?",
+      negativeInterrogative: "Is/Am/Are + Subject + not + Verb¹ + ing ?"
+    },
+    examples: {
+      affirmative: {
+        en: "I am playing cricket.",
+        hi: "मैं क्रिकेट खेल रहा हूँ।"
+      },
+      negative: {
+        en: "I am not playing cricket.",
+        hi: "मैं क्रिकेट नहीं खेल रहा हूँ।"
+      },
+      interrogative: {
+        en: "Am I playing cricket?",
+        hi: "क्या मैं क्रिकेट खेल रहा हूँ?"
+      },
+      negativeInterrogative: {
+        en: "Am I not playing cricket?",
+        hi: "क्या मैं क्रिकेट नहीं खेल रहा हूँ?"
+      }
+    }
+  },
+
+  {
+    title: "PRESENT PERFECT TENSE",
+    hindiTitle: "वर्तमान पूर्ण काल",
+    usage: "Action just completed or result in present (चुका है, चुकी है, चुके हैं)",
+    keywords: ["already", "just", "yet", "ever", "never"],
+    structure: {
+      affirmative: "Subject + has/have + Verb³",
+      negative: "Subject + has/have + not + Verb³",
+      interrogative: "Has/Have + Subject + Verb³ ?",
+      negativeInterrogative: "Has/Have + Subject + not + Verb³ ?"
+    },
+    examples: {
+      affirmative: {
+        en: "I have finished my work.",
+        hi: "मैं अपना काम कर चुका हूँ।"
+      },
+      negative: {
+        en: "I have not finished my work.",
+        hi: "मैंने अपना काम पूरा नहीं किया है।"
+      },
+      interrogative: {
+        en: "Have I finished my work?",
+        hi: "क्या मैंने अपना काम पूरा किया है?"
+      },
+      negativeInterrogative: {
+        en: "Have I not finished my work?",
+        hi: "क्या मैंने अपना काम पूरा नहीं किया है?"
+      }
+    }
+  },
+
+  {
+    title: "PRESENT PERFECT CONTINUOUS TENSE",
+    hindiTitle: "वर्तमान पूर्ण अपूर्ण काल",
+    usage: "Action started in past and continuing till now (since / for)",
+    keywords: ["since", "for", "how long"],
+    structure: {
+      affirmative: "Subject + has/have + been + Verb¹ + ing",
+      negative: "Subject + has/have + not + been + Verb¹ + ing",
+      interrogative: "Has/Have + Subject + been + Verb¹ + ing ?",
+      negativeInterrogative: "Has/Have + Subject + not + been + Verb¹ + ing ?"
+    },
+    examples: {
+      affirmative: {
+        en: "I have been studying for two hours.",
+        hi: "मैं दो घंटे से पढ़ रहा हूँ।"
+      },
+      negative: {
+        en: "I have not been studying for two hours.",
+        hi: "मैं दो घंटे से पढ़ नहीं रहा हूँ।"
+      },
+      interrogative: {
+        en: "Have I been studying for two hours?",
+        hi: "क्या मैं दो घंटे से पढ़ रहा हूँ?"
+      },
+      negativeInterrogative: {
+        en: "Have I not been studying for two hours?",
+        hi: "क्या मैं दो घंटे से पढ़ नहीं रहा हूँ?"
+      }
+    }
+  },
+
+  {
+    title: "SIMPLE PAST TENSE",
+    hindiTitle: "भूतकाल सामान्य काल",
+    usage: "Completed action in the past (था, थी, थे)",
+    keywords: ["yesterday", "ago", "last day"],
+    structure: {
+      affirmative: "Subject + Verb²",
+      negative: "Subject + did not + Verb¹",
+      interrogative: "Did + Subject + Verb¹ ?",
+      negativeInterrogative: "Did + Subject + not + Verb¹ ?"
+    },
+    examples: {
+      affirmative: {
+        en: "I played cricket.",
+        hi: "मैंने क्रिकेट खेला।"
+      },
+      negative: {
+        en: "I did not play cricket.",
+        hi: "मैंने क्रिकेट नहीं खेला।"
+      },
+      interrogative: {
+        en: "Did I play cricket?",
+        hi: "क्या मैंने क्रिकेट खेला?"
+      },
+      negativeInterrogative: {
+        en: "Did I not play cricket?",
+        hi: "क्या मैंने क्रिकेट नहीं खेला?"
+      }
+    }
+  },
+
+  {
+    title: "PAST CONTINUOUS TENSE",
+    hindiTitle: "भूतकाल अपूर्ण काल",
+    usage: "Action was going on in the past (रहा था, रही थी)",
+    keywords: ["while", "when"],
+    structure: {
+      affirmative: "Subject + was/were + Verb¹ + ing",
+      negative: "Subject + was/were + not + Verb¹ + ing",
+      interrogative: "Was/Were + Subject + Verb¹ + ing ?",
+      negativeInterrogative: "Was/Were + Subject + not + Verb¹ + ing ?"
+    },
+    examples: {
+      affirmative: {
+        en: "I was studying.",
+        hi: "मैं पढ़ रहा था।"
+      },
+      negative: {
+        en: "I was not studying.",
+        hi: "मैं पढ़ नहीं रहा था।"
+      },
+      interrogative: {
+        en: "Was I studying?",
+        hi: "क्या मैं पढ़ रहा था?"
+      },
+      negativeInterrogative: {
+        en: "Was I not studying?",
+        hi: "क्या मैं पढ़ नहीं रहा था?"
+      }
+    }
+  },
+
+  {
+    title: "PAST PERFECT TENSE",
+    hindiTitle: "भूतकाल पूर्ण काल",
+    usage: "One action completed before another in the past",
+    keywords: ["before", "after"],
+    structure: {
+      affirmative: "Subject + had + Verb³",
+      negative: "Subject + had + not + Verb³",
+      interrogative: "Had + Subject + Verb³ ?",
+      negativeInterrogative: "Had + Subject + not + Verb³ ?"
+    },
+    examples: {
+      affirmative: {
+        en: "I had finished my work.",
+        hi: "मैं अपना काम कर चुका था।"
+      },
+      negative: {
+        en: "I had not finished my work.",
+        hi: "मैंने अपना काम पूरा नहीं किया था।"
+      },
+      interrogative: {
+        en: "Had I finished my work?",
+        hi: "क्या मैंने अपना काम पूरा कर लिया था?"
+      },
+      negativeInterrogative: {
+        en: "Had I not finished my work?",
+        hi: "क्या मैंने अपना काम पूरा नहीं किया था?"
+      }
+    }
+  },
+
+  {
+    title: "PAST PERFECT CONTINUOUS TENSE",
+    hindiTitle: "भूतकाल पूर्ण अपूर्ण काल",
+    usage: "Action continued for some time in the past",
+    keywords: ["since", "for"],
+    structure: {
+      affirmative: "Subject + had + been + Verb¹ + ing",
+      negative: "Subject + had + not + been + Verb¹ + ing",
+      interrogative: "Had + Subject + been + Verb¹ + ing ?",
+      negativeInterrogative: "Had + Subject + not + been + Verb¹ + ing ?"
+    },
+    examples: {
+      affirmative: {
+        en: "I had been working for two hours.",
+        hi: "मैं दो घंटे से काम कर रहा था।"
+      },
+      negative: {
+        en: "I had not been working for two hours.",
+        hi: "मैं दो घंटे से काम नहीं कर रहा था।"
+      },
+      interrogative: {
+        en: "Had I been working for two hours?",
+        hi: "क्या मैं दो घंटे से काम कर रहा था?"
+      },
+      negativeInterrogative: {
+        en: "Had I not been working for two hours?",
+        hi: "क्या मैं दो घंटे से काम नहीं कर रहा था?"
+      }
+    }
+  },
+
+  {
+    title: "SIMPLE FUTURE TENSE",
+    hindiTitle: "भविष्य सामान्य काल",
+    usage: "Action that will happen in future (गा, गी, गे)",
+    keywords: ["tomorrow", "next day"],
+    structure: {
+      affirmative: "Subject + will + Verb¹",
+      negative: "Subject + will not + Verb¹",
+      interrogative: "Will + Subject + Verb¹ ?",
+      negativeInterrogative: "Will + Subject + not + Verb¹ ?"
+    },
+    examples: {
+      affirmative: {
+        en: "I will play cricket.",
+        hi: "मैं क्रिकेट खेलूँगा।"
+      },
+      negative: {
+        en: "I will not play cricket.",
+        hi: "मैं क्रिकेट नहीं खेलूँगा।"
+      },
+      interrogative: {
+        en: "Will I play cricket?",
+        hi: "क्या मैं क्रिकेट खेलूँगा?"
+      },
+      negativeInterrogative: {
+        en: "Will I not play cricket?",
+        hi: "क्या मैं क्रिकेट नहीं खेलूँगा?"
+      }
+    }
+  },
+
+  {
+    title: "FUTURE CONTINUOUS TENSE",
+    hindiTitle: "भविष्य अपूर्ण काल",
+    usage: "Action will be going on in future",
+    keywords: ["at this time tomorrow"],
+    structure: {
+      affirmative: "Subject + will be + Verb¹ + ing",
+      negative: "Subject + will not be + Verb¹ + ing",
+      interrogative: "Will + Subject + be + Verb¹ + ing ?",
+      negativeInterrogative: "Will + Subject + not + be + Verb¹ + ing ?"
+    },
+    examples: {
+      affirmative: {
+        en: "I will be playing cricket.",
+        hi: "मैं क्रिकेट खेल रहा होऊँगा।"
+      },
+      negative: {
+        en: "I will not be playing cricket.",
+        hi: "मैं क्रिकेट नहीं खेल रहा होऊँगा।"
+      },
+      interrogative: {
+        en: "Will I be playing cricket?",
+        hi: "क्या मैं क्रिकेट खेल रहा होऊँगा?"
+      },
+      negativeInterrogative: {
+        en: "Will I not be playing cricket?",
+        hi: "क्या मैं क्रिकेट नहीं खेल रहा होऊँगा?"
+      }
+    }
+  },
+
+  {
+    title: "FUTURE PERFECT TENSE",
+    hindiTitle: "भविष्य पूर्ण काल",
+    usage: "Action will be completed before a specific time in future",
+    keywords: ["by", "before"],
+    structure: {
+      affirmative: "Subject + will have + Verb³",
+      negative: "Subject + will not have + Verb³",
+      interrogative: "Will + Subject + have + Verb³ ?",
+      negativeInterrogative: "Will + Subject + not + have + Verb³ ?"
+    },
+    examples: {
+      affirmative: {
+        en: "I will have finished my work.",
+        hi: "मैं अपना काम पूरा कर चुका होऊँगा।"
+      },
+      negative: {
+        en: "I will not have finished my work.",
+        hi: "मैं अपना काम पूरा नहीं किया होगा।"
+      },
+      interrogative: {
+        en: "Will I have finished my work?",
+        hi: "क्या मैं अपना काम पूरा कर चुका होऊँगा?"
+      },
+      negativeInterrogative: {
+        en: "Will I not have finished my work?",
+        hi: "क्या मैं अपना काम पूरा नहीं किया होगा?"
+      }
+    }
+  },
+
+  {
+    title: "FUTURE PERFECT CONTINUOUS TENSE",
+    hindiTitle: "भविष्य पूर्ण अपूर्ण काल",
+    usage: "Action will continue up to a certain time in future",
+    keywords: ["since", "for"],
+    structure: {
+      affirmative: "Subject + will have been + Verb¹ + ing",
+      negative: "Subject + will not have been + Verb¹ + ing",
+      interrogative: "Will + Subject + have been + Verb¹ + ing ?",
+      negativeInterrogative: "Will + Subject + not + have been + Verb¹ + ing ?"
+    },
+    examples: {
+      affirmative: {
+        en: "I will have been studying for two hours.",
+        hi: "मैं दो घंटे से पढ़ रहा होऊँगा।"
+      },
+      negative: {
+        en: "I will not have been studying for two hours.",
+        hi: "मैं दो घंटे से पढ़ नहीं रहा होऊँगा।"
+      },
+      interrogative: {
+        en: "Will I have been studying for two hours?",
+        hi: "क्या मैं दो घंटे से पढ़ रहा होऊँगा?"
+      },
+      negativeInterrogative: {
+        en: "Will I not have been studying for two hours?",
+        hi: "क्या मैं दो घंटे से पढ़ नहीं रहा होऊँगा?"
+      }
+    }
+  }
 ];
+
 
 /* =========================================
    SELECT TENSE FUNCTION
 ========================================= */
 function selectTense(index) {
-    document.getElementById("tense-title").innerText = tenses[index].title;
-    document.getElementById("structure-text").innerText = tenses[index].structure;
-    document.getElementById("usage-text").innerText = tenses[index].usage;
-    document.getElementById("keywords-text").innerText = tenses[index].keywords;
-    document.getElementById("example-text").innerText = tenses[index].example;
+    const tense = tenses[index];
 
-    document.querySelectorAll(".tense-btn").forEach(btn => btn.classList.remove("active"));
-    document.querySelectorAll(".tense-btn")[index].classList.add("active");
+    document.getElementById("tense-title").innerText =
+        `${tense.title} (${tense.hindiTitle})`;
+
+    document.getElementById("usage-text").innerText = tense.usage;
+
+    document.getElementById("keywords-text").innerText =
+        tense.keywords.join(", ");
+
+    document.getElementById("structure-text").innerHTML = `
+        <b>Affirmative:</b> ${tense.structure.affirmative}<br>
+        <b>Negative:</b> ${tense.structure.negative}<br>
+        <b>Interrogative:</b> ${tense.structure.interrogative}<br>
+        <b>Negative-Interrogative:</b> ${tense.structure.negativeInterrogative}
+    `;
+
+    document.getElementById("example-text").innerHTML = `
+        <b>Affirmative:</b> ${tense.examples.affirmative.en}
+        (${tense.examples.affirmative.hi})<br><br>
+
+        <b>Negative:</b> ${tense.examples.negative.en}
+        (${tense.examples.negative.hi})<br><br>
+
+        <b>Interrogative:</b> ${tense.examples.interrogative.en}
+        (${tense.examples.interrogative.hi})<br><br>
+
+        <b>Negative-Interrogative:</b> ${tense.examples.negativeInterrogative.en}
+        (${tense.examples.negativeInterrogative.hi})
+    `;
+
+    document.querySelectorAll(".tense-btn")
+        .forEach(btn => btn.classList.remove("active"));
+
+    document.querySelectorAll(".tense-btn")[index]
+        .classList.add("active");
 }
 
-
-/* Load first tense by default */
-selectTense(0);
 
 /* =========================================
    QUIZ DATA
