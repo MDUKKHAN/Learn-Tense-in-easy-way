@@ -44,6 +44,35 @@ body {
 }
 
 /* ============================================
+   SHARED CARD / PANEL
+   ============================================ */
+
+.card {
+    background: white;
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.card--centered {
+    text-align: center;
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 3rem;
+}
+
+.card--wide {
+    max-width: 800px;
+    margin: 2rem auto;
+}
+
+.card--extra-wide {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 3rem;
+}
+
+/* ============================================
    NAVIGATION BAR
    ============================================ */
 
@@ -161,10 +190,6 @@ section h2 {
 }
 
 .feature-card {
-    background: white;
-    padding: 2rem;
-    border-radius: var(--border-radius);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
     text-align: center;
     transition: var(--transition);
 }
@@ -251,10 +276,6 @@ section h2 {
 }
 
 .tense-selector {
-    background: white;
-    padding: 2rem;
-    border-radius: var(--border-radius);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
     height: fit-content;
     position: sticky;
     top: 100px;
@@ -295,10 +316,7 @@ section h2 {
 }
 
 .tense-content {
-    background: white;
-    padding: 2rem;
-    border-radius: var(--border-radius);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    /* inherits from .card */
 }
 
 .tense-title {
@@ -332,13 +350,7 @@ section h2 {
    ============================================ */
 
 .quiz-start {
-    background: white;
-    padding: 3rem;
-    border-radius: var(--border-radius);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-    text-align: center;
-    max-width: 600px;
-    margin: 2rem auto;
+    /* inherits from .card .card--centered */
 }
 
 .quiz-start p {
@@ -370,12 +382,7 @@ section h2 {
 }
 
 .quiz-container {
-    background: white;
-    padding: 2rem;
-    border-radius: var(--border-radius);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-    max-width: 800px;
-    margin: 2rem auto;
+    /* inherits from .card .card--wide */
 }
 
 .quiz-header {
@@ -472,12 +479,7 @@ section h2 {
    ============================================ */
 
 .quiz-results {
-    background: white;
-    padding: 3rem;
-    border-radius: var(--border-radius);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-    max-width: 900px;
-    margin: 2rem auto;
+    /* inherits from .card .card--extra-wide */
 }
 
 .quiz-results h3 {
@@ -584,10 +586,6 @@ section h2 {
 }
 
 .stat-card {
-    background: white;
-    padding: 2rem;
-    border-radius: var(--border-radius);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
     text-align: center;
     border-top: 4px solid var(--primary-color);
 }
@@ -605,10 +603,6 @@ section h2 {
 }
 
 .progress-chart {
-    background: white;
-    padding: 2rem;
-    border-radius: var(--border-radius);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
     margin-bottom: 2rem;
 }
 

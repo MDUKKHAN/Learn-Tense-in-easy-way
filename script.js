@@ -1,4 +1,47 @@
 /* =========================================
+   SHARED UTILITIES
+========================================= */
+const SENTENCE_TYPES = [
+    { key: "affirmative", label: "Affirmative" },
+    { key: "negative", label: "Negative" },
+    { key: "interrogative", label: "Interrogative" },
+    { key: "negativeInterrogative", label: "Negative-Interrogative" }
+];
+
+function calcPercentage(part, total) {
+    return total === 0 ? 0 : Math.round((part / total) * 100);
+}
+
+function setText(id, value) {
+    document.getElementById(id).innerText = value;
+}
+
+function setHTML(id, value) {
+    document.getElementById(id).innerHTML = value;
+}
+
+function setDisplay(id, display) {
+    document.getElementById(id).style.display = display;
+}
+
+function toggleQuizPanels(panels) {
+    ["quiz-start", "quiz-container", "quiz-results"].forEach(id =>
+        setDisplay(id, panels[id] || "none")
+    );
+}
+
+function countCorrectAnswers() {
+    return quizQuestions.reduce(
+        (count, q, i) => count + (selectedAnswers[i] === q.correct ? 1 : 0),
+        0
+    );
+}
+
+function elapsedSeconds() {
+    return Math.floor((Date.now() - quizStartTime) / 1000);
+}
+
+/* =========================================
    SECTION NAVIGATION
 ========================================= */
 function showSection(sectionId) {
@@ -392,34 +435,18 @@ const tenses = [
 function selectTense(index) {
     const tense = tenses[index];
 
-    document.getElementById("tense-title").innerText =
-        `${tense.title} (${tense.hindiTitle})`;
+    setText("tense-title", `${tense.title} (${tense.hindiTitle})`);
+    setText("usage-text", tense.usage);
+    setText("keywords-text", tense.keywords.join(", "));
 
-    document.getElementById("usage-text").innerText = tense.usage;
+    setHTML("structure-text", SENTENCE_TYPES.map(({ key, label }) =>
+        `<b>${label}:</b> ${tense.structure[key]}`
+    ).join("<br>"));
 
-    document.getElementById("keywords-text").innerText =
-        tense.keywords.join(", ");
-
-    document.getElementById("structure-text").innerHTML = `
-        <b>Affirmative:</b> ${tense.structure.affirmative}<br>
-        <b>Negative:</b> ${tense.structure.negative}<br>
-        <b>Interrogative:</b> ${tense.structure.interrogative}<br>
-        <b>Negative-Interrogative:</b> ${tense.structure.negativeInterrogative}
-    `;
-
-    document.getElementById("example-text").innerHTML = `
-        <b>Affirmative:</b> ${tense.examples.affirmative.en}
-        (${tense.examples.affirmative.hi})<br><br>
-
-        <b>Negative:</b> ${tense.examples.negative.en}
-        (${tense.examples.negative.hi})<br><br>
-
-        <b>Interrogative:</b> ${tense.examples.interrogative.en}
-        (${tense.examples.interrogative.hi})<br><br>
-
-        <b>Negative-Interrogative:</b> ${tense.examples.negativeInterrogative.en}
-        (${tense.examples.negativeInterrogative.hi})
-    `;
+    setHTML("example-text", SENTENCE_TYPES.map(({ key, label }) => {
+        const ex = tense.examples[key];
+        return `<b>${label}:</b> ${ex.en} (${ex.hi})`;
+    }).join("<br><br>"));
 
     document.querySelectorAll(".tense-btn")
         .forEach(btn => btn.classList.remove("active"));
@@ -525,15 +552,13 @@ let quizTimerInterval;
    START QUIZ
 ========================================= */
 function startQuiz() {
-    document.getElementById("quiz-start").style.display = "none";
-    document.getElementById("quiz-results").style.display = "none";
-    document.getElementById("quiz-container").style.display = "block";
+    toggleQuizPanels({ "quiz-container": "block" });
 
     currentQuestionIndex = 0;
     selectedAnswers = [];
     quizStartTime = Date.now();
 
-    document.getElementById("total-questions").innerText = quizQuestions.length;
+    setText("total-questions", quizQuestions.length);
 
     startTimer();
     loadQuestion();
@@ -545,8 +570,8 @@ function startQuiz() {
 function loadQuestion() {
     const questionData = quizQuestions[currentQuestionIndex];
 
-    document.getElementById("current-question").innerText = currentQuestionIndex + 1;
-    document.getElementById("question-text").innerText = questionData.question;
+    setText("current-question", currentQuestionIndex + 1);
+    setText("question-text", questionData.question);
 
     const optionsContainer = document.getElementById("options-container");
     optionsContainer.innerHTML = "";
@@ -566,13 +591,9 @@ function loadQuestion() {
 
     document.getElementById("prev-btn").disabled = currentQuestionIndex === 0;
 
-    if (currentQuestionIndex === quizQuestions.length - 1) {
-        document.getElementById("next-btn").style.display = "none";
-        document.getElementById("submit-btn").style.display = "inline-block";
-    } else {
-        document.getElementById("next-btn").style.display = "inline-block";
-        document.getElementById("submit-btn").style.display = "none";
-    }
+    const isLast = currentQuestionIndex === quizQuestions.length - 1;
+    setDisplay("next-btn", isLast ? "none" : "inline-block");
+    setDisplay("submit-btn", isLast ? "inline-block" : "none");
 }
 
 /* =========================================
@@ -608,25 +629,24 @@ function previousQuestion() {
 function submitQuiz() {
     clearInterval(quizTimerInterval);
 
-    document.getElementById("quiz-container").style.display = "none";
-    document.getElementById("quiz-results").style.display = "block";
+    toggleQuizPanels({ "quiz-results": "block" });
 
-    let correctCount = 0;
+    const correctCount = countCorrectAnswers();
+    const timeTaken = elapsedSeconds();
     const resultsDetails = document.getElementById("results-details");
     resultsDetails.innerHTML = "";
 
     quizQuestions.forEach((q, index) => {
         const userAnswer = selectedAnswers[index];
         const isCorrect = userAnswer === q.correct;
-
-        if (isCorrect) correctCount++;
+        const status = isCorrect ? "correct" : "incorrect";
 
         const div = document.createElement("div");
-        div.className = `result-item ${isCorrect ? "correct" : "incorrect"}`;
+        div.className = `result-item ${status}`;
 
         div.innerHTML = `
             <p class="result-question">${index + 1}. ${q.question}</p>
-            <p class="result-answer ${isCorrect ? "correct" : "incorrect"}">
+            <p class="result-answer ${status}">
                 Your Answer: ${q.options[userAnswer] || "Not Answered"}
             </p>
             <p class="result-answer correct">
@@ -637,13 +657,13 @@ function submitQuiz() {
         resultsDetails.appendChild(div);
     });
 
-    const percentage = Math.round((correctCount / quizQuestions.length) * 100);
-    const timeTaken = Math.floor((Date.now() - quizStartTime) / 1000);
+    const percentage = calcPercentage(correctCount, quizQuestions.length);
 
-    document.getElementById("score-percentage").innerText = percentage + "%";
-    document.getElementById("correct-count").innerText =
-        `${correctCount} / ${quizQuestions.length}`;
-    document.getElementById("time-taken").innerText = timeTaken + " seconds";
+    setText("score-percentage", percentage + "%");
+    setText("correct-count", `${correctCount} / ${quizQuestions.length}`);
+    setText("time-taken", timeTaken + " seconds");
+
+    updateProgress(correctCount, quizQuestions.length, timeTaken);
 }
 
 /* =========================================
@@ -657,11 +677,8 @@ function retakeQuiz() {
    QUIZ TIMER
 ========================================= */
 function startTimer() {
-    const timerEl = document.getElementById("quiz-timer");
-
     quizTimerInterval = setInterval(() => {
-        const seconds = Math.floor((Date.now() - quizStartTime) / 1000);
-        timerEl.innerText = `⏱ ${seconds}s`;
+        setText("quiz-timer", `⏱ ${elapsedSeconds()}s`);
     }, 1000);
 }
 /* =========================================
@@ -686,7 +703,7 @@ function saveProgressData(data) {
 ========================================= */
 function updateProgress(correctCount, totalQuestions, timeTaken) {
     const data = getProgressData();
-    const percentage = Math.round((correctCount / totalQuestions) * 100);
+    const percentage = calcPercentage(correctCount, totalQuestions);
 
     data.totalQuizzes += 1;
     data.totalScore += percentage;
@@ -719,17 +736,13 @@ function updateProgress(correctCount, totalQuestions, timeTaken) {
 function renderProgress() {
     const data = getProgressData();
 
-    document.getElementById("total-quizzes").innerText = data.totalQuizzes;
+    setText("total-quizzes", data.totalQuizzes);
 
-    const avgScore =
-        data.totalQuizzes === 0
-            ? 0
-            : Math.round(data.totalScore / data.totalQuizzes);
+    const avgScore = calcPercentage(data.totalScore, data.totalQuizzes);
 
-    document.getElementById("average-score").innerText = avgScore + "%";
-    document.getElementById("best-score").innerText = data.bestScore + "%";
-    document.getElementById("total-time").innerText =
-        Math.floor(data.totalTime / 60) + " min";
+    setText("average-score", avgScore + "%");
+    setText("best-score", data.bestScore + "%");
+    setText("total-time", Math.floor(data.totalTime / 60) + " min");
 
     const performanceContainer =
         document.getElementById("tense-performance");
@@ -737,7 +750,7 @@ function renderProgress() {
 
     for (let tense in data.tenseStats) {
         const stat = data.tenseStats[tense];
-        const percent = Math.round((stat.correct / stat.total) * 100);
+        const percent = calcPercentage(stat.correct, stat.total);
 
         const div = document.createElement("div");
         div.className = "performance-item";
@@ -763,24 +776,6 @@ function resetProgress() {
         renderProgress();
     }
 }
-
-/* =========================================
-   MODIFY submitQuiz() TO CALL PROGRESS
-========================================= */
-const originalSubmitQuiz = submitQuiz;
-submitQuiz = function () {
-    originalSubmitQuiz();
-
-    const correctCount = quizQuestions.reduce(
-        (count, q, index) =>
-            count + (selectedAnswers[index] === q.correct ? 1 : 0),
-        0
-    );
-
-    const timeTaken = Math.floor((Date.now() - quizStartTime) / 1000);
-
-    updateProgress(correctCount, quizQuestions.length, timeTaken);
-};
 
 /* =========================================
    LOAD PROGRESS ON PAGE LOAD
