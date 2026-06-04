@@ -36,15 +36,15 @@
             </div>
 
             <div class="features">
-                <div class="feature-card">
+                <div class="card feature-card">
                     <h3>📖 Comprehensive Content</h3>
                     <p>Learn all 12 English tenses with structure, usage, keywords, and examples.</p>
                 </div>
-                <div class="feature-card">
+                <div class="card feature-card">
                     <h3>✅ Interactive Quizzes</h3>
                     <p>Test your knowledge with multiple-choice questions and get instant feedback.</p>
                 </div>
-                <div class="feature-card">
+                <div class="card feature-card">
                     <h3>📊 Track Progress</h3>
                     <p>Monitor your learning progress and identify areas for improvement.</p>
                 </div>
@@ -57,7 +57,7 @@
             
             <div class="learn-container">
                 <!-- Tense Selector -->
-                <div class="tense-selector">
+                <div class="card tense-selector">
                     <h3>Select a Tense:</h3>
                     <div class="tense-buttons">
                         <button class="tense-btn active" onclick="selectTense(0)">Simple Present</button>
@@ -76,7 +76,7 @@
                 </div>
 
                 <!-- Tense Content Display -->
-                <div class="tense-content">
+                <div class="card tense-content">
                     <div id="tense-title" class="tense-title"></div>
                     <div id="tense-structure" class="tense-info">
                         <h4>Structure:</h4>
@@ -102,7 +102,7 @@
         <section id="quiz" class="section">
             <h2>Practice with Quizzes</h2>
             
-            <div id="quiz-start" class="quiz-start">
+            <div id="quiz-start" class="card card--centered quiz-start">
                 <p>Test your knowledge of English tenses with our interactive quiz.</p>
                 <div class="quiz-options">
                     <label>
@@ -117,7 +117,7 @@
                 <button class="btn btn-primary" onclick="startQuiz()">Start Quiz</button>
             </div>
 
-            <div id="quiz-container" class="quiz-container" style="display: none;">
+            <div id="quiz-container" class="card card--wide quiz-container" style="display: none;">
                 <div class="quiz-header">
                     <div class="quiz-progress">
                         <span id="current-question">1</span> / <span id="total-questions">20</span>
@@ -139,7 +139,7 @@
                 </div>
             </div>
 
-            <div id="quiz-results" class="quiz-results" style="display: none;">
+            <div id="quiz-results" class="card card--extra-wide quiz-results" style="display: none;">
                 <h3>Quiz Results</h3>
                 <div class="results-summary">
                     <div class="result-stat">
@@ -171,25 +171,25 @@
             
             <div class="progress-container">
                 <div class="progress-stats">
-                    <div class="stat-card">
+                    <div class="card stat-card">
                         <h4>Total Quizzes Taken</h4>
                         <p id="total-quizzes" class="stat-number">0</p>
                     </div>
-                    <div class="stat-card">
+                    <div class="card stat-card">
                         <h4>Average Score</h4>
                         <p id="average-score" class="stat-number">0%</p>
                     </div>
-                    <div class="stat-card">
+                    <div class="card stat-card">
                         <h4>Best Score</h4>
                         <p id="best-score" class="stat-number">0%</p>
                     </div>
-                    <div class="stat-card">
+                    <div class="card stat-card">
                         <h4>Total Time Spent</h4>
                         <p id="total-time" class="stat-number">0 min</p>
                     </div>
                 </div>
 
-                <div class="progress-chart">
+                <div class="card progress-chart">
                     <h3>Tense-wise Performance</h3>
                     <div id="tense-performance" class="tense-performance"></div>
                 </div>
