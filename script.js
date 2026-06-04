@@ -400,26 +400,40 @@ function selectTense(index) {
     document.getElementById("keywords-text").innerText =
         tense.keywords.join(", ");
 
-    document.getElementById("structure-text").innerHTML = `
-        <b>Affirmative:</b> ${tense.structure.affirmative}<br>
-        <b>Negative:</b> ${tense.structure.negative}<br>
-        <b>Interrogative:</b> ${tense.structure.interrogative}<br>
-        <b>Negative-Interrogative:</b> ${tense.structure.negativeInterrogative}
-    `;
+    const structureEl = document.getElementById("structure-text");
+    structureEl.textContent = "";
+    const structureLines = [
+        ["Affirmative", tense.structure.affirmative],
+        ["Negative", tense.structure.negative],
+        ["Interrogative", tense.structure.interrogative],
+        ["Negative-Interrogative", tense.structure.negativeInterrogative]
+    ];
+    structureLines.forEach(([label, value], i) => {
+        const b = document.createElement("b");
+        b.textContent = label + ": ";
+        structureEl.appendChild(b);
+        structureEl.appendChild(document.createTextNode(value));
+        if (i < structureLines.length - 1) structureEl.appendChild(document.createElement("br"));
+    });
 
-    document.getElementById("example-text").innerHTML = `
-        <b>Affirmative:</b> ${tense.examples.affirmative.en}
-        (${tense.examples.affirmative.hi})<br><br>
-
-        <b>Negative:</b> ${tense.examples.negative.en}
-        (${tense.examples.negative.hi})<br><br>
-
-        <b>Interrogative:</b> ${tense.examples.interrogative.en}
-        (${tense.examples.interrogative.hi})<br><br>
-
-        <b>Negative-Interrogative:</b> ${tense.examples.negativeInterrogative.en}
-        (${tense.examples.negativeInterrogative.hi})
-    `;
+    const exampleEl = document.getElementById("example-text");
+    exampleEl.textContent = "";
+    const exampleLines = [
+        ["Affirmative", tense.examples.affirmative],
+        ["Negative", tense.examples.negative],
+        ["Interrogative", tense.examples.interrogative],
+        ["Negative-Interrogative", tense.examples.negativeInterrogative]
+    ];
+    exampleLines.forEach(([label, ex], i) => {
+        const b = document.createElement("b");
+        b.textContent = label + ": ";
+        exampleEl.appendChild(b);
+        exampleEl.appendChild(document.createTextNode(ex.en + " (" + ex.hi + ")"));
+        if (i < exampleLines.length - 1) {
+            exampleEl.appendChild(document.createElement("br"));
+            exampleEl.appendChild(document.createElement("br"));
+        }
+    });
 
     document.querySelectorAll(".tense-btn")
         .forEach(btn => btn.classList.remove("active"));
@@ -624,15 +638,20 @@ function submitQuiz() {
         const div = document.createElement("div");
         div.className = `result-item ${isCorrect ? "correct" : "incorrect"}`;
 
-        div.innerHTML = `
-            <p class="result-question">${index + 1}. ${q.question}</p>
-            <p class="result-answer ${isCorrect ? "correct" : "incorrect"}">
-                Your Answer: ${q.options[userAnswer] || "Not Answered"}
-            </p>
-            <p class="result-answer correct">
-                Correct Answer: ${q.options[q.correct]}
-            </p>
-        `;
+        const questionP = document.createElement("p");
+        questionP.className = "result-question";
+        questionP.textContent = (index + 1) + ". " + q.question;
+        div.appendChild(questionP);
+
+        const userAnswerP = document.createElement("p");
+        userAnswerP.className = "result-answer " + (isCorrect ? "correct" : "incorrect");
+        userAnswerP.textContent = "Your Answer: " + (q.options[userAnswer] || "Not Answered");
+        div.appendChild(userAnswerP);
+
+        const correctAnswerP = document.createElement("p");
+        correctAnswerP.className = "result-answer correct";
+        correctAnswerP.textContent = "Correct Answer: " + q.options[q.correct];
+        div.appendChild(correctAnswerP);
 
         resultsDetails.appendChild(div);
     });
@@ -668,13 +687,41 @@ function startTimer() {
    PROGRESS STORAGE (localStorage)
 ========================================= */
 function getProgressData() {
-    return JSON.parse(localStorage.getItem("tenseProgress")) || {
+    const defaults = {
         totalQuizzes: 0,
         totalScore: 0,
         bestScore: 0,
         totalTime: 0,
         tenseStats: {}
     };
+
+    try {
+        const raw = localStorage.getItem("tenseProgress");
+        if (!raw) return defaults;
+        const parsed = JSON.parse(raw);
+        if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) return defaults;
+
+        const data = {
+            totalQuizzes: Number.isFinite(parsed.totalQuizzes) ? parsed.totalQuizzes : 0,
+            totalScore: Number.isFinite(parsed.totalScore) ? parsed.totalScore : 0,
+            bestScore: Number.isFinite(parsed.bestScore) ? parsed.bestScore : 0,
+            totalTime: Number.isFinite(parsed.totalTime) ? parsed.totalTime : 0,
+            tenseStats: {}
+        };
+
+        if (typeof parsed.tenseStats === "object" && parsed.tenseStats !== null && !Array.isArray(parsed.tenseStats)) {
+            for (const key in parsed.tenseStats) {
+                const stat = parsed.tenseStats[key];
+                if (typeof stat === "object" && stat !== null && Number.isFinite(stat.correct) && Number.isFinite(stat.total)) {
+                    data.tenseStats[String(key)] = { correct: stat.correct, total: stat.total };
+                }
+            }
+        }
+
+        return data;
+    } catch (e) {
+        return defaults;
+    }
 }
 
 function saveProgressData(data) {
@@ -742,13 +789,22 @@ function renderProgress() {
         const div = document.createElement("div");
         div.className = "performance-item";
 
-        div.innerHTML = `
-            <h4>${tense}</h4>
-            <div class="performance-bar">
-                <div class="performance-fill" style="width:${percent}%"></div>
-            </div>
-            <div class="performance-text">${percent}% Correct</div>
-        `;
+        const h4 = document.createElement("h4");
+        h4.textContent = tense;
+        div.appendChild(h4);
+
+        const barDiv = document.createElement("div");
+        barDiv.className = "performance-bar";
+        const fillDiv = document.createElement("div");
+        fillDiv.className = "performance-fill";
+        fillDiv.style.width = Math.min(Math.max(percent, 0), 100) + "%";
+        barDiv.appendChild(fillDiv);
+        div.appendChild(barDiv);
+
+        const textDiv = document.createElement("div");
+        textDiv.className = "performance-text";
+        textDiv.textContent = percent + "% Correct";
+        div.appendChild(textDiv);
 
         performanceContainer.appendChild(div);
     }
