@@ -2,10 +2,16 @@
    SECTION NAVIGATION
 ========================================= */
 function showSection(sectionId) {
-    const sections = document.querySelectorAll(".section");
-    sections.forEach(section => section.classList.remove("active"));
+    const section = document.getElementById(sectionId);
+    if (!section) {
+        console.error(`showSection: no element found with id "${sectionId}"`);
+        return;
+    }
 
-    document.getElementById(sectionId).classList.add("active");
+    const sections = document.querySelectorAll(".section");
+    sections.forEach(s => s.classList.remove("active"));
+
+    section.classList.add("active");
 }
 
 /* =========================================
@@ -390,6 +396,11 @@ const tenses = [
    SELECT TENSE FUNCTION
 ========================================= */
 function selectTense(index) {
+    if (index < 0 || index >= tenses.length) {
+        console.error(`selectTense: index ${index} is out of range (0–${tenses.length - 1})`);
+        return;
+    }
+
     const tense = tenses[index];
 
     document.getElementById("tense-title").innerText =
@@ -421,11 +432,12 @@ function selectTense(index) {
         (${tense.examples.negativeInterrogative.hi})
     `;
 
-    document.querySelectorAll(".tense-btn")
-        .forEach(btn => btn.classList.remove("active"));
+    const tenseButtons = document.querySelectorAll(".tense-btn");
+    tenseButtons.forEach(btn => btn.classList.remove("active"));
 
-    document.querySelectorAll(".tense-btn")[index]
-        .classList.add("active");
+    if (tenseButtons[index]) {
+        tenseButtons[index].classList.add("active");
+    }
 }
 
 
@@ -543,6 +555,11 @@ function startQuiz() {
    LOAD QUESTION
 ========================================= */
 function loadQuestion() {
+    if (currentQuestionIndex < 0 || currentQuestionIndex >= quizQuestions.length) {
+        console.error(`loadQuestion: index ${currentQuestionIndex} is out of range`);
+        return;
+    }
+
     const questionData = quizQuestions[currentQuestionIndex];
 
     document.getElementById("current-question").innerText = currentQuestionIndex + 1;
@@ -581,8 +598,14 @@ function loadQuestion() {
 function selectOption(index) {
     selectedAnswers[currentQuestionIndex] = index;
 
-    document.querySelectorAll(".option").forEach(opt => opt.classList.remove("selected"));
-    document.querySelectorAll(".option")[index].classList.add("selected");
+    const options = document.querySelectorAll(".option");
+    options.forEach(opt => opt.classList.remove("selected"));
+
+    if (options[index]) {
+        options[index].classList.add("selected");
+    } else {
+        console.error(`selectOption: no option element at index ${index}`);
+    }
 }
 
 /* =========================================
@@ -617,17 +640,22 @@ function submitQuiz() {
 
     quizQuestions.forEach((q, index) => {
         const userAnswer = selectedAnswers[index];
-        const isCorrect = userAnswer === q.correct;
+        const answered = userAnswer !== undefined && userAnswer !== null;
+        const isCorrect = answered && userAnswer === q.correct;
 
         if (isCorrect) correctCount++;
 
         const div = document.createElement("div");
         div.className = `result-item ${isCorrect ? "correct" : "incorrect"}`;
 
+        const userAnswerText = answered
+            ? (q.options[userAnswer] || "Invalid option")
+            : "Not Answered";
+
         div.innerHTML = `
             <p class="result-question">${index + 1}. ${q.question}</p>
             <p class="result-answer ${isCorrect ? "correct" : "incorrect"}">
-                Your Answer: ${q.options[userAnswer] || "Not Answered"}
+                Your Answer: ${userAnswerText}
             </p>
             <p class="result-answer correct">
                 Correct Answer: ${q.options[q.correct]}
@@ -637,8 +665,12 @@ function submitQuiz() {
         resultsDetails.appendChild(div);
     });
 
-    const percentage = Math.round((correctCount / quizQuestions.length) * 100);
-    const timeTaken = Math.floor((Date.now() - quizStartTime) / 1000);
+    const percentage = quizQuestions.length > 0
+        ? Math.round((correctCount / quizQuestions.length) * 100)
+        : 0;
+    const timeTaken = quizStartTime
+        ? Math.floor((Date.now() - quizStartTime) / 1000)
+        : 0;
 
     document.getElementById("score-percentage").innerText = percentage + "%";
     document.getElementById("correct-count").innerText =
@@ -658,6 +690,10 @@ function retakeQuiz() {
 ========================================= */
 function startTimer() {
     const timerEl = document.getElementById("quiz-timer");
+    if (!timerEl) {
+        console.error("startTimer: timer element not found");
+        return;
+    }
 
     quizTimerInterval = setInterval(() => {
         const seconds = Math.floor((Date.now() - quizStartTime) / 1000);
@@ -668,17 +704,32 @@ function startTimer() {
    PROGRESS STORAGE (localStorage)
 ========================================= */
 function getProgressData() {
-    return JSON.parse(localStorage.getItem("tenseProgress")) || {
+    const defaultData = {
         totalQuizzes: 0,
         totalScore: 0,
         bestScore: 0,
         totalTime: 0,
         tenseStats: {}
     };
+
+    try {
+        const stored = localStorage.getItem("tenseProgress");
+        if (!stored) return defaultData;
+        const parsed = JSON.parse(stored);
+        return parsed && typeof parsed === "object" ? parsed : defaultData;
+    } catch (e) {
+        console.error("getProgressData: corrupted localStorage data, resetting", e);
+        localStorage.removeItem("tenseProgress");
+        return defaultData;
+    }
 }
 
 function saveProgressData(data) {
-    localStorage.setItem("tenseProgress", JSON.stringify(data));
+    try {
+        localStorage.setItem("tenseProgress", JSON.stringify(data));
+    } catch (e) {
+        console.error("saveProgressData: failed to write to localStorage", e);
+    }
 }
 
 /* =========================================
@@ -737,7 +788,9 @@ function renderProgress() {
 
     for (let tense in data.tenseStats) {
         const stat = data.tenseStats[tense];
-        const percent = Math.round((stat.correct / stat.total) * 100);
+        const percent = stat.total > 0
+            ? Math.round((stat.correct / stat.total) * 100)
+            : 0;
 
         const div = document.createElement("div");
         div.className = "performance-item";
@@ -771,19 +824,29 @@ const originalSubmitQuiz = submitQuiz;
 submitQuiz = function () {
     originalSubmitQuiz();
 
-    const correctCount = quizQuestions.reduce(
-        (count, q, index) =>
-            count + (selectedAnswers[index] === q.correct ? 1 : 0),
-        0
-    );
+    try {
+        const correctCount = quizQuestions.reduce(
+            (count, q, index) =>
+                count + (selectedAnswers[index] === q.correct ? 1 : 0),
+            0
+        );
 
-    const timeTaken = Math.floor((Date.now() - quizStartTime) / 1000);
+        const timeTaken = quizStartTime
+            ? Math.floor((Date.now() - quizStartTime) / 1000)
+            : 0;
 
-    updateProgress(correctCount, quizQuestions.length, timeTaken);
+        updateProgress(correctCount, quizQuestions.length, timeTaken);
+    } catch (e) {
+        console.error("submitQuiz: failed to update progress", e);
+    }
 };
 
 /* =========================================
    LOAD PROGRESS ON PAGE LOAD
 ========================================= */
-renderProgress();
+try {
+    renderProgress();
+} catch (e) {
+    console.error("Page load: failed to render progress", e);
+}
 
